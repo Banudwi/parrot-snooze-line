@@ -24,6 +24,8 @@ def validate_entry(entry, max_chars):
         raise ValueError(f"entry length {len(entry)} outside 1..{max_chars}")
     if "\n" in entry:
         raise ValueError("entry must be one line")
+    if not entry.endswith("."):
+        raise ValueError("entry must end with a full stop")
 
 
 def main():
